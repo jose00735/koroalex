@@ -1,21 +1,19 @@
 # Built by ../make-arch-package.sh from this folder as it is.
 pkgname=koroalex
 pkgver=0.6.1
-pkgrel=1
+pkgrel=2
 pkgdesc='Lets Alexa open, close and control things on a Plasma desktop, with spoken orders in Spanish'
 arch=(x86_64)
 url='https://github.com/jose00735/koroalex'
 license=(MIT OFL-1.1)
-depends=(kwin kde-cli-tools libpulse xdg-utils libcap systemd fontconfig freetype2 libglvnd wayland libxkbcommon zlib expat glibc libgcc libstdc++ hicolor-icon-theme)
-makedepends=(go cargo clang lld)
+depends=(koroservo kwin kde-cli-tools libpulse xdg-utils libcap systemd fontconfig freetype2 libglvnd wayland libxkbcommon zlib expat glibc libgcc libstdc++ hicolor-icon-theme)
+makedepends=(go cargo)
 optdepends=('korokodi: films and series by voice' 'kororythm: music' 'libkscreen: turning the screen off' 'plasma-workspace: the panel widget, and shutting down by voice')
 install=koroalex.install
-# Link-time optimisation breaks the C parts of Servo.
 options=(!lto !debug)
 _repo=$(realpath "$startdir/..")
 _go() { env CGO_ENABLED=0 GOFLAGS='-trimpath -mod=readonly -modcacherw' go "$@"; }
 build() { cd "$_repo"; _go build -ldflags "-s -w -X main.version=$pkgver" -o "$srcdir/koroalex" .
-  # Servo takes a while the first time; what it compiled is kept for the next one.
   cd window; cargo build --release --locked
   install -m755 target/release/koroalex-window "$srcdir/window"
 }

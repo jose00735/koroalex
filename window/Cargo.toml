@@ -6,11 +6,10 @@ license = "MIT"
 description = "Koroalex's window, drawn by Servo"
 
 [dependencies]
-servo = "0.9.0"
+servo = { package = "koroservo", git = "https://github.com/jose00735/koroservo", tag = "v1.0.0" }
 winit = "0.30"
 euclid = "0.22"
 http = "1"
-rustls = { version = "0.23", features = ["aws-lc-rs"] }
 
 [profile.release]
 debug = false
