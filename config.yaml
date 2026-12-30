@@ -1,0 +1,106 @@
+# Koroalex. After a change: systemctl --user restart koroalex
+# Try any order without Alexa: koroalex di "abre kodi"
+
+# Lo que dices: el programa (nombre de su archivo .desktop). Los demás se buscan por su nombre.
+# Un nombre propio para korokodi (cine: korokodi) sirve en todas las órdenes: "reproduce Matrix en cine".
+apps:
+  kodi: korokodi
+  koro kodi: korokodi
+  musica: kororythm
+  archivos: org.kde.dolphin
+  terminal: Alacritty
+
+sites:
+  youtube: https://www.youtube.com
+
+# Lo que dices: parte del nombre de la salida de audio ("pactl list sinks"). "" es la que está en uso.
+speakers:
+  parlante bluetooth: bluez_output
+  parlante: bluez_output
+  bafle: bluez_output
+  bluetooth: bluez_output
+  televisor: hdmi
+  tele: hdmi
+  computador: ""
+
+# Permitir apagar, reiniciar (30 segundos después, con aviso) y suspender el computador por voz.
+# Lo puede pedir cualquiera en la red de la casa.
+power: false
+
+# Lo que Alexa encuentra en la casa, sin cuentas ni internet: se encienden, se apagan y tienen porcentaje.
+# "Alexa, enciende Kodi", "Alexa, pon Bafle al 35 por ciento".
+# on / off: cualquier orden de Koroalex; varias separadas por ";".
+# say_on / say_off: la frase para tu rutina en la app Alexa ("|" separa varias). La ventana te guía con ellas.
+# alone: apaga el computador; no se hace si Alexa mueve varias cosas a la vez ("apaga todo"), ni sin power: true.
+# Si cambias los nombres: "Alexa, descubre dispositivos".
+devices:
+  - name: Kodi
+    on: abre kodi
+    off: cierra kodi
+    say_on: abre kodi
+    say_off: cierra kodi
+  - name: Película
+    on: sigue
+    off: pausa
+    say_on: sigue la película
+    say_off: pausa la película
+  - name: Final
+    on: para la película; ve a inicio
+    say_on: quita la película
+  - name: Capítulo
+    on: siguiente capítulo
+    off: capítulo anterior
+    say_on: siguiente capítulo
+    say_off: capítulo anterior
+  - name: Adelanto
+    on: adelanta 30 segundos
+    off: retrocede 30 segundos
+    say_on: adelanta la película
+    say_off: devuelve la película
+  - name: Subtítulos
+    on: pon los subtítulos
+    off: quita los subtítulos
+    say_on: pon subtítulos
+    say_off: quita subtítulos
+  - name: Sorpresa
+    on: pon una película
+    say_on: sorpréndeme con una película
+  - name: Bafle
+    speaker: parlante bluetooth
+  - name: Música
+    on: abre musica
+    off: cierra musica
+  - name: Bloqueo
+    on: bloquea el computador
+    say_on: bloquea el computador
+  - name: Pantalla del computador
+    on: enciende la pantalla
+    off: apaga la pantalla
+  - name: Escritorio
+    on: muestra el escritorio
+    say_on: muestra el escritorio
+  - name: Computador
+    on: cancela el apagado
+    off: apaga el computador
+    say_on: cancela el apagado
+    alone: true
+  - name: Reinicio
+    on: reinicia el computador
+    say_on: reinicia el computador
+    alone: true
+  - name: Suspensión
+    on: suspende el computador
+    say_on: duerme el computador
+    alone: true
+
+echo:
+  port: 80      # los Echo solo buscan en el 80; 0 lo desactiva
+  allow: []     # direcciones de los Echo, por ejemplo [192.168.1.20]; vacío: toda la red de la casa
+
+# Frases libres con una skill privada: "Alexa, dile a mi compu que reproduzca Matrix". Ver docs/skill.md.
+# Sin id está desactivada.
+skill:
+  id: ""
+  port: 47890
+  name: mi compu
+  locale: es-MX

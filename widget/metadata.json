@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{ "Name": "jose00735" }],
+        "Category": "System Information",
+        "Description": "Allow or block Alexa's orders on this computer",
+        "Description[es]": "Permite o bloquea las órdenes de Alexa en este computador",
+        "EnabledByDefault": true,
+        "Icon": "koroalex",
+        "Id": "org.koroalex.widget",
+        "License": "MIT",
+        "Name": "Koroalex",
+        "Version": "0.6.1",
+        "Website": "https://github.com/jose00735/koroalex"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "SystemServices"
+}

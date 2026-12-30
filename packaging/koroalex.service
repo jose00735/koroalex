@@ -1,0 +1,14 @@
+[Unit]
+Description=Koroalex: orders from Alexa
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/koroalex servir
+Restart=on-failure
+RestartSec=10
+# what was opened by voice stays open when this stops
+KillMode=process
+
+[Install]
+WantedBy=graphical-session.target

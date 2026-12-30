@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Koroalex
+GenericName=Alexa controls this PC
+GenericName[es]=Alexa controla este computador
+Comment=History of spoken orders and connection with Alexa
+Comment[es]=Historial de órdenes y conexión con Alexa
+Exec=koroalex ventana
+Icon=koroalex
+StartupWMClass=koroalex
+Categories=Utility;

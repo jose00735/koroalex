@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es" data-wall="loading">
+<head>
+<meta charset="utf-8">
+<title>Koroalex</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside aria-live="polite">
+  <p class="name">Koroalex</p>
+  <div class="now">
+    <h1 id="headline">Mirando la conexión</h1>
+    <p id="detail"></p>
+    <p id="phrase" class="phrase" hidden></p>
+    <button id="act" class="on-wall" hidden></button>
+  </div>
+  <dl id="facts"></dl>
+</aside>
+<main>
+  <nav role="tablist" aria-label="Secciones">
+    <button role="tab" id="t-history" aria-controls="history" aria-selected="true">Historial</button>
+    <button role="tab" id="t-link" aria-controls="link" aria-selected="false" tabindex="-1">Conexión</button>
+    <button role="tab" id="t-skill" aria-controls="skill" aria-selected="false" tabindex="-1">Hablar natural</button>
+  </nav>
+  <p id="trouble" role="alert" hidden></p>
+  <section id="history" role="tabpanel" aria-labelledby="t-history">
+    <form id="try">
+      <label for="order">Prueba una orden sin Alexa</label>
+      <div class="field"><input id="order" autocomplete="off" spellcheck="false" placeholder="abre netflix"><button id="send" type="submit">Probar</button></div>
+      <p id="result" role="status" hidden></p>
+    </form>
+    <div class="tools">
+      <div class="choice" role="group" aria-label="Qué órdenes mostrar">
+        <button data-show="all" aria-pressed="true">Todas</button><button data-show="done" aria-pressed="false">Hechas</button><button data-show="failed" aria-pressed="false">Fallidas</button>
+      </div>
+      <input id="search" type="text" aria-label="Buscar en el historial" placeholder="Buscar" spellcheck="false">
+      <button id="forget" class="quiet">Borrar historial</button>
+    </div>
+    <div id="list"></div>
+  </section>
+  <section id="link" role="tabpanel" aria-labelledby="t-link" hidden>
+    <ol id="steps"></ol>
+    <h2>Ayuda</h2>
+    <div id="help"></div>
+  </section>
+  <section id="skill" role="tabpanel" aria-labelledby="t-skill" hidden></section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+post_install() {
+  # an Echo only looks for bridges on port 80; this lets this one program use it without being root
+  setcap cap_net_bind_service=+ep usr/bin/koroalex
+  cat <<'T'
+==> Koroalex: start it (without sudo) with
+      systemctl --user enable --now koroalex
+    then open Koroalex from the menu: it guides you through connecting Alexa
+    Your orders and devices: ~/.config/koroalex/config.yaml
+T
+}
+post_upgrade() {
+  setcap cap_net_bind_service=+ep usr/bin/koroalex
+  echo "==> Koroalex: systemctl --user restart koroalex"
+}
